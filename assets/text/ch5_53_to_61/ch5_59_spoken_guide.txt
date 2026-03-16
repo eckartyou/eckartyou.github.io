@@ -1,0 +1,173 @@
+Problem statement.
+
+This example shows how diagonalization makes it possible to compute a very high power of an operator applied to a vector.
+
+The operator is not diagonal in the standard basis.
+But it does have three distinct eigenvalues.
+So it can be diagonalized.
+
+Then the example computes a hundredth iterate of the operator on a specific vector.
+
+What is this asking?
+
+This example is about the practical payoff of diagonalization.
+
+Computing a high power directly from the original matrix would be unpleasant.
+
+But once you express the operator in an eigenvector basis, the difficult repeated application problem turns into a simple exponentiation problem.
+
+That is the real message:
+
+diagonalization turns iteration into scalar powers.
+
+Concrete example.
+
+Suppose you already had a basis of eigenvectors.
+
+Then on each basis vector, the operator just multiplies by the corresponding eigenvalue.
+
+If you apply the operator again, you multiply by the same eigenvalue again.
+
+So after many repeated applications, each eigenvector direction just picks up a large scalar power.
+
+That means if you can first rewrite your target vector as a combination of eigenvectors, then high powers become easy.
+
+That is exactly what this example does.
+
+Breaking down the statement.
+
+The starting matrix is upper triangular, not diagonal.
+
+That is good because it makes the eigenvalues easy to read off from the diagonal.
+
+And in this example the diagonal entries are all different.
+
+That matters because the earlier theorem tells us that in a three dimensional space, three distinct eigenvalues guarantee diagonalizability.
+
+So the strategy becomes very clear.
+
+Find one eigenvector for each eigenvalue.
+Use those as a new basis.
+Rewrite the target vector in that basis.
+Then apply the high power one eigenvector direction at a time.
+
+Finding the right approach.
+
+There is a general template here that is worth learning.
+
+Whenever you see a problem asking for a huge power of an operator or matrix, you should immediately think:
+
+Can I diagonalize this?
+
+If the answer is yes, then the problem becomes dramatically easier.
+
+The reason is simple.
+
+On an eigenvector, applying the operator many times is no harder than raising a number to a power.
+
+So the real work is front-loaded.
+You spend your time finding eigenvectors and decomposing the starting vector.
+After that, the big power is easy.
+
+Game plan.
+
+First, read off the eigenvalues from the triangular matrix.
+
+Second, find one eigenvector for each eigenvalue.
+
+Third, use those eigenvectors as a basis.
+
+Fourth, rewrite the target vector as a combination of that basis.
+
+Fifth, apply the operator a hundred times by raising the three eigenvalues to the hundredth power on their corresponding directions.
+
+Solution.
+
+Start with the matrix.
+
+Because it is upper triangular, the eigenvalues are the diagonal entries.
+
+And in this example those three diagonal entries are all different.
+
+So by the earlier theorem, the operator is diagonalizable.
+
+That means there exists a basis of eigenvectors.
+
+Now we need to find it.
+
+Take each eigenvalue one at a time and solve for one corresponding eigenvector.
+
+The book gives a convenient choice of three eigenvectors, one for each eigenvalue.
+
+Those three vectors are automatically linearly independent because they correspond to distinct eigenvalues.
+
+So they form a basis of the whole space.
+
+Now pause.
+
+At this point, the hard part is already mostly done.
+
+Why?
+
+Because in this new basis, the operator acts diagonally.
+It scales the first eigenvector by the first eigenvalue, the second eigenvector by the second eigenvalue, and the third eigenvector by the third eigenvalue.
+
+Now take the particular vector we care about.
+
+The key step is to rewrite that vector as a linear combination of the three eigenvectors.
+
+This is essential.
+
+You do not want to apply the hundredth power in the old basis.
+You want to apply it after decomposing the vector into eigenvector pieces.
+
+Once that decomposition is known, the rest is almost mechanical.
+
+Apply the operator a hundred times to each eigenvector piece separately.
+
+On the first eigenvector, you just get the first eigenvalue to the hundredth power times that eigenvector.
+
+On the second eigenvector, you get the second eigenvalue to the hundredth power times that eigenvector.
+
+On the third eigenvector, you get the third eigenvalue to the hundredth power times that eigenvector.
+
+Then add the three results together.
+
+That gives the final vector.
+
+Why this method is better than direct computation.
+
+If you tried to multiply the original matrix by itself a hundred times, you would be doing huge amounts of algebra.
+
+But diagonalization separates the problem into three one-dimensional problems.
+
+That is the conceptual reward.
+
+The operator may look coupled in the original basis.
+But in the eigenvector basis, each eigenvector direction evolves independently.
+
+That is why powers become easy.
+
+Alternative viewpoint.
+
+You can think of diagonalization as finding the hidden coordinate system in which the operator stops mixing directions.
+
+In the standard basis, coordinates interact.
+In the eigenvector basis, each coordinate just scales by its own eigenvalue.
+
+Once you find that hidden coordinate system, repeated application is straightforward.
+
+Closing intuition.
+
+The exponent one hundred is not special.
+
+The example is teaching a method, not just a computation.
+
+For any large power, the same idea works:
+
+find eigenvectors,
+rewrite the starting vector in that basis,
+raise eigenvalues to the power,
+and reassemble.
+
+That is one of the main practical reasons diagonalization matters.

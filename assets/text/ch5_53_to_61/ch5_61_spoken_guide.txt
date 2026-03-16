@@ -1,0 +1,167 @@
+Problem statement.
+
+This example shows how to prove that an operator is not diagonalizable by identifying a repeated factor in its minimal polynomial.
+
+The matrix is upper triangular.
+So the eigenvalues are easy to read off.
+
+But the real question is whether the minimal polynomial is the smaller product of two linear factors, or whether one of those factors must repeat.
+
+The example shows the repeated factor is necessary, and that is what blocks diagonalization.
+
+What is this asking?
+
+This example is trying to teach a very important distinction.
+
+Knowing the eigenvalues is not enough.
+
+You can know all the eigenvalues and still not know whether the operator is diagonalizable.
+
+What decides the issue is the minimal polynomial.
+
+If the minimal polynomial uses each linear factor only once, then diagonalization works.
+If one factor repeats, diagonalization fails.
+
+So the whole problem is:
+
+decide whether a repeated factor is really needed.
+
+Concrete example.
+
+Suppose you have a matrix whose diagonal entries tell you the distinct eigenvalues are six and seven.
+
+Then there are two natural minimal polynomial candidates.
+
+The smaller candidate uses one factor for six and one factor for seven.
+
+The larger candidate uses the factor for six twice and the factor for seven once.
+
+If the smaller one already kills the operator, then the operator is diagonalizable.
+
+If it does not, then the extra factor is genuinely needed, and diagonalization fails.
+
+So the entire example is about testing the smaller candidate.
+
+Breaking down the statement.
+
+Because the matrix is upper triangular, the eigenvalues are visible on the diagonal.
+
+So we know the distinct eigenvalues right away.
+
+That tells us the minimal polynomial must at least include a factor for six and a factor for seven.
+
+At the same time, the triangular structure also gives an annihilating polynomial with a repeated six factor.
+
+So the minimal polynomial is squeezed between two possibilities.
+
+This is a very common pattern in linear algebra:
+
+first narrow the answer to a short list of candidates,
+then test the smallest candidate directly.
+
+Finding the right approach.
+
+The proof is not trying to diagonalize or find eigenspaces explicitly.
+
+Instead it uses the minimal polynomial criterion.
+
+So the right strategy is:
+
+read the eigenvalues from the triangular matrix,
+use that to limit the possible minimal polynomials,
+test whether the smaller one works,
+and then apply the diagonalizability theorem.
+
+This is a good example of how the minimal polynomial can settle the question faster than trying to build an eigenbasis from scratch.
+
+Game plan.
+
+First, read off the eigenvalues from the diagonal.
+
+Second, use the upper triangular theorem to get an annihilating polynomial that definitely works.
+
+Third, list the only two possible minimal polynomials consistent with those facts.
+
+Fourth, test whether the smaller polynomial annihilates the operator.
+
+Fifth, once that fails, conclude the repeated factor is necessary.
+
+Finally, use the theorem characterizing diagonalizability by distinct linear factors in the minimal polynomial.
+
+Solution.
+
+Begin with the matrix.
+
+Because it is upper triangular, the eigenvalues are the diagonal entries.
+
+So the distinct eigenvalues are six and seven.
+
+That immediately tells us something about the minimal polynomial.
+
+It must include a factor for six and a factor for seven, because the minimal polynomial must vanish at every eigenvalue.
+
+Now use the triangular structure more strongly.
+
+An earlier theorem tells us that a certain product of shifted operators, matching the diagonal entries, annihilates the operator.
+
+In this example that gives a product with the six factor appearing twice and the seven factor appearing once.
+
+So we know the minimal polynomial divides that larger product.
+
+Put those two facts together.
+
+The minimal polynomial must include both linear factors.
+But it can only use at most the multiplicities that appear in the annihilating polynomial we already know.
+
+That leaves only two possibilities:
+
+the smaller product with each factor once,
+or the larger product with the six factor repeated.
+
+Now comes the decisive test.
+
+Does the smaller product already kill the operator?
+
+To answer that, compute the corresponding product of shifted matrices.
+
+You do not even need to multiply everything out completely.
+It is enough to show one entry of the product is nonzero.
+
+And in this example, one entry does come out nonzero.
+
+So the smaller polynomial does not annihilate the operator.
+
+That means the smaller candidate cannot be the minimal polynomial.
+
+Therefore the minimal polynomial must be the larger one, the one with the repeated six factor.
+
+Now apply the diagonalizability criterion.
+
+An operator is diagonalizable exactly when its minimal polynomial is a product of distinct linear factors.
+
+But here one factor repeats.
+
+So the operator is not diagonalizable.
+
+Why this example is useful.
+
+It shows how non-diagonalizability can be proved without constructing every eigenspace explicitly.
+
+You can detect failure directly through the minimal polynomial.
+
+That is often much cleaner.
+
+It also reinforces a core idea:
+
+repeated eigenvalues by themselves are not the problem.
+Repeated factors in the minimal polynomial are the problem.
+
+Those are related, but they are not identical notions.
+
+Closing intuition.
+
+The repeated factor is telling you that the operator still has unresolved internal coupling near that eigenvalue.
+
+If the operator were fully diagonalizable, one copy of each eigenvalue would be enough in the minimal polynomial.
+
+Needing an extra copy means one eigenvalue direction is still tangled, and that is exactly why diagonalization fails.

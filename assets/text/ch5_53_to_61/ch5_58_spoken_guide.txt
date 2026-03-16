@@ -1,0 +1,137 @@
+Problem statement.
+
+This theorem says that if an operator on a finite dimensional space has as many distinct eigenvalues as the dimension of the space, then the operator is automatically diagonalizable.
+
+What is this asking?
+
+This theorem gives a very strong sufficient condition for diagonalizability.
+
+It is saying:
+
+if you find enough different eigenvalues, then the eigenvectors more or less take care of themselves.
+
+Why is that believable?
+
+Because each distinct eigenvalue gives you at least one eigenvector.
+And eigenvectors belonging to distinct eigenvalues are automatically linearly independent.
+
+So if the space has dimension n and you can find n distinct eigenvalues, you immediately get n independent eigenvectors.
+
+And n independent vectors in an n dimensional space form a basis.
+
+That is the whole logic.
+
+Concrete example.
+
+Imagine a three dimensional operator with three different eigenvalues.
+
+Choose one eigenvector from each eigenspace.
+
+Because the eigenvalues are distinct, those three eigenvectors are linearly independent.
+
+But in a three dimensional space, three linearly independent vectors already form a basis.
+
+So the space has a basis of eigenvectors.
+And that means the operator is diagonalizable.
+
+Breaking down the statement.
+
+The word distinct is doing all the heavy lifting.
+
+If eigenvalues repeat, then choosing one eigenvector from each eigenvalue may not give enough vectors.
+
+But distinct eigenvalues automatically separate directions.
+
+The theorem does not say distinct eigenvalues are necessary for diagonalizability.
+They are not.
+
+It says they are sufficient.
+
+So this is a very useful shortcut:
+
+enough distinct eigenvalues guarantee diagonalizability.
+
+Finding the right approach.
+
+Once you see the statement, the proof is almost forced.
+
+There is really only one thing to do.
+
+Choose one nonzero eigenvector for each distinct eigenvalue.
+
+Then use the theorem that eigenvectors for distinct eigenvalues are linearly independent.
+
+Then do the dimension count.
+
+That is why this result feels so clean.
+Most of the work was already done by earlier theorems.
+
+Game plan.
+
+Let the dimension of the space be n.
+
+Pick n distinct eigenvalues.
+
+Choose one nonzero eigenvector from each corresponding eigenspace.
+
+Use linear independence.
+
+Then use the fact that an independent list of length n in an n dimensional space is automatically a basis.
+
+Solution.
+
+Suppose the space has dimension n and the operator has n distinct eigenvalues.
+
+Because each of those numbers is an eigenvalue, there exists at least one nonzero eigenvector for each one.
+
+Choose one eigenvector for each eigenvalue.
+
+Now we have a list of n vectors.
+
+Why should this list be useful?
+
+Because the eigenvalues are distinct.
+
+And there is a fundamental theorem from earlier in the chapter:
+
+eigenvectors corresponding to distinct eigenvalues are linearly independent.
+
+So our list of n eigenvectors is linearly independent.
+
+Now use the dimension of the space.
+
+In an n dimensional space, any linearly independent list of n vectors is automatically a basis.
+
+So these eigenvectors form a basis of the whole space.
+
+And once the space has a basis of eigenvectors, the operator is diagonalizable.
+
+That completes the proof.
+
+Why this theorem is useful in practice.
+
+Very often, once you read off enough distinct eigenvalues, the problem is basically over.
+
+You may not even need to compute every eigenspace in detail.
+The count alone already tells you diagonalizability.
+
+That makes this theorem one of the fastest tools in the chapter.
+
+Important caution.
+
+Do not confuse sufficient with necessary.
+
+An operator can still be diagonalizable even if it does not have n distinct eigenvalues.
+
+For example, a diagonal matrix can repeat an eigenvalue and still be perfectly diagonalizable.
+
+So the theorem gives a strong easy test, but not the only route to diagonalizability.
+
+Closing intuition.
+
+Distinct eigenvalues carve the space into clearly different directions.
+
+If you have as many such directions as the dimension of the space, there is no room left for anything else.
+
+The whole space is forced to be built from eigenvectors.
+And that is exactly what diagonalizability means.

@@ -1,0 +1,139 @@
+Problem statement.
+
+This theorem says that if an operator has several distinct eigenvalues, then the corresponding eigenspaces form a direct sum.
+
+It also says that in finite dimensions, the sum of the dimensions of those eigenspaces cannot exceed the dimension of the whole space.
+
+What is this asking?
+
+This theorem is answering a basic structural question.
+
+If we take one eigenspace for one eigenvalue, and another eigenspace for a different eigenvalue, can those spaces overlap in a messy way?
+
+Can vectors from different eigenspaces secretly cancel each other?
+
+The theorem says no.
+
+Distinct eigenvalues create genuinely separate directions.
+That is why the sum is direct.
+
+So the slogan is:
+
+different eigenvalues give independent pieces of the space.
+
+Concrete example.
+
+Imagine one eigenspace is a plane and another eigenspace is a line.
+
+If they correspond to different eigenvalues, then the theorem says that line cannot already be hiding inside the plane.
+
+Their only common vector is the zero vector.
+
+So if you take one vector from the plane and one vector from the line, the only way their sum can be zero is if both vectors were already zero.
+
+That is exactly what direct sum means in practice.
+
+Breaking down the statement.
+
+Let us unpack the two conclusions separately.
+
+First, the sum is direct.
+
+That means if you choose one vector from each eigenspace and add them up, and the total comes out to zero, then each chosen vector must have been zero.
+
+So there is no overlap problem.
+There is no ambiguity in decomposition.
+
+Second, in finite dimensions the dimensions add up, but the total cannot exceed the dimension of the whole space.
+
+Why?
+
+Because for a direct sum, the dimensions of the pieces really do add.
+And that direct sum still sits inside the whole ambient space.
+
+So it cannot have more dimensions than the whole space.
+
+Finding the right approach.
+
+The engine behind this theorem is not complicated once you see it.
+
+An earlier theorem says that eigenvectors corresponding to distinct eigenvalues are linearly independent.
+
+That fact is the whole reason this theorem is true.
+
+If a nonzero vector from one eigenspace and a nonzero vector from another eigenspace were able to participate in some cancellation, then we would have a linear dependence relation among eigenvectors coming from distinct eigenvalues.
+
+But the earlier theorem forbids that.
+
+So the right approach is:
+
+turn the direct sum question into a linear independence question.
+
+Game plan.
+
+Assume a sum of vectors from different eigenspaces is zero.
+
+Look at the nonzero vectors in that sum.
+
+Each of those nonzero vectors is an eigenvector, and they belong to distinct eigenvalues.
+
+Use the linear independence theorem.
+
+That forces all of them to be zero.
+
+Then use the standard dimension formula for direct sums to get the inequality.
+
+Solution.
+
+Take one vector from each eigenspace and suppose their sum is zero.
+
+We want to prove that every one of those vectors is zero.
+
+Now imagine one of them were not zero.
+
+Then every nonzero vector in that list would be an eigenvector of the operator.
+And because each came from a different eigenspace, those eigenvectors would correspond to distinct eigenvalues.
+
+But we already know a crucial theorem:
+
+eigenvectors corresponding to distinct eigenvalues are linearly independent.
+
+That means you cannot have a nontrivial linear relation among them.
+
+But here we do have a linear relation: their sum is zero.
+And the coefficients are all one.
+
+The only way that can happen without contradicting linear independence is if every vector in the sum is actually zero.
+
+That proves the sum of the eigenspaces is direct.
+
+Now move to the dimension statement.
+
+Once a sum is direct, the dimensions of the pieces add.
+That is a standard theorem about direct sums.
+
+So the dimension of the direct sum of these eigenspaces equals the sum of the dimensions of the eigenspaces.
+
+But this direct sum is still a subspace of the whole space.
+
+And no subspace can have dimension bigger than the ambient space.
+
+Therefore the sum of the eigenspace dimensions is at most the dimension of the whole space.
+
+That proves the second part.
+
+Why this matters.
+
+This theorem is one of the main reasons distinct eigenvalues are so valuable.
+
+Each new distinct eigenvalue gives you a new chunk of space that does not overlap the old ones in any bad way.
+
+That is exactly why finding many distinct eigenvalues often pushes you toward diagonalizability.
+
+Closing intuition.
+
+If one eigenspace corresponds to one way the operator stretches vectors, and another eigenspace corresponds to a different way, those behaviors cannot live in the same nonzero direction.
+
+That is why the eigenspaces separate cleanly.
+Different eigenvalues do not just give different numbers.
+They give different independent geometric pieces of the space.

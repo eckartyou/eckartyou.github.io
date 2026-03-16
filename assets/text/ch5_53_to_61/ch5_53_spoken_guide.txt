@@ -1,0 +1,173 @@
+Problem statement.
+
+This example describes the eigenspaces of an operator when the matrix is already diagonal in some basis.
+
+The diagonal entries are eight, five, and five.
+So the example claims that the eigenspace for eight is the span of the first basis vector, and the eigenspace for five is the span of the second and third basis vectors.
+
+It also says something very important in general.
+If you restrict an operator to one of its eigenspaces, then on that eigenspace the operator is just multiplication by the corresponding eigenvalue.
+
+What is this asking?
+
+This example is really trying to teach you how to see eigenspaces quickly when a matrix is diagonal.
+
+When students first learn eigenvalues and eigenspaces, they often think of solving systems every single time.
+
+But diagonal form is much easier than that.
+
+A diagonal matrix is already telling you, coordinate by coordinate, how the operator acts.
+Each basis vector is simply being scaled.
+
+So the real lesson is:
+
+for a diagonal matrix, you do not have to hunt for eigenvectors.
+They are already sitting there in the basis.
+
+And if the same diagonal entry appears more than once, that usually means the corresponding eigenspace has dimension bigger than one.
+
+Concrete example.
+
+Imagine a three dimensional space with basis vectors that I will call the first, second, and third basis directions.
+
+The operator stretches the first basis direction by eight.
+It stretches the second basis direction by five.
+It also stretches the third basis direction by five.
+
+Now ask:
+
+Which vectors get scaled by eight?
+
+Only vectors that live entirely in the first basis direction.
+Because if any amount of the second or third direction is present, those parts get scaled by five instead of eight.
+
+Now ask:
+
+Which vectors get scaled by five?
+
+Any vector made from the second and third basis directions only.
+Because both of those directions are scaled by five, any combination of them is also scaled by five.
+
+That is the whole picture.
+
+Breaking down the statement.
+
+Let us slow down and unpack the meaning of diagonal form.
+
+When a matrix is diagonal in a basis, it means each basis vector is sent to a scalar multiple of itself.
+
+That already says every basis vector is an eigenvector.
+
+Now group the basis vectors according to which scalar multiplies them.
+
+The ones multiplied by eight belong to the eigenspace for eight.
+The ones multiplied by five belong to the eigenspace for five.
+
+So in this example:
+
+the first basis vector stands alone in the eigenspace for eight,
+while the second and third basis vectors sit together in the eigenspace for five.
+
+There is also a deeper point here.
+
+An eigenspace is not just a set of individual eigenvectors.
+It contains all linear combinations of eigenvectors with the same eigenvalue.
+
+That is why the eigenspace for five is not just the second basis vector and the third basis vector separately.
+It is the entire plane spanned by them.
+
+Finding the right approach.
+
+If the matrix were not diagonal, we might need to solve equations.
+
+But here the matrix is diagonal, so the right approach is much more direct.
+
+Ask, one eigenvalue at a time:
+
+Which basis vectors are scaled by this eigenvalue?
+
+Then take their span.
+
+That is the eigenspace.
+
+This is one of the big rewards of diagonalization.
+It makes eigenspaces visible by inspection.
+
+Game plan.
+
+First, write a general vector in the basis.
+
+Second, apply the operator to that general vector.
+
+Third, impose the requirement that the output equal eight times the original vector, and see what that forces.
+
+Fourth, do the same for five.
+
+Finally, explain why on an eigenspace the operator becomes simple scalar multiplication.
+
+Solution.
+
+Take a general vector in the space.
+Write it as a combination of the three basis vectors.
+
+Because the matrix is diagonal with entries eight, five, and five, the operator sends:
+
+the first basis vector to eight times itself,
+the second basis vector to five times itself,
+the third basis vector to five times itself.
+
+Now apply the operator to a general vector.
+
+The first coordinate direction gets multiplied by eight.
+The second and third coordinate directions get multiplied by five.
+
+Now suppose we want the vector to belong to the eigenspace for eight.
+
+That means the whole vector, after applying the operator, must come back as eight times itself.
+
+Look at what happens to the second and third components.
+Under the operator they get multiplied by five, but under the requirement for the eigenspace of eight they would need to be multiplied by eight.
+
+Those do not match unless those components are zero.
+
+So any vector in the eigenspace for eight must have no second or third component.
+Only the first component can remain.
+
+Therefore the eigenspace for eight is exactly the span of the first basis vector.
+
+Now do the same for the eigenspace for five.
+
+A vector in that eigenspace must come back as five times itself.
+
+The first component is a problem now, because the operator multiplies it by eight, not five.
+So that first component must be zero.
+
+But the second and third components are fine, because they are already multiplied by five.
+
+So the eigenspace for five consists of all combinations of the second and third basis vectors.
+
+That is why it is the span of those two basis vectors.
+
+Now for the final claim.
+
+What does the operator look like if we only allow vectors from one eigenspace?
+
+Suppose we are inside the eigenspace for some eigenvalue.
+
+By definition, every vector in that eigenspace is sent to that eigenvalue times itself.
+
+So on that whole subspace, the operator is doing exactly one thing:
+scalar multiplication by that eigenvalue.
+
+That is what it means to say the restriction of the operator to an eigenspace is just multiplication by the eigenvalue.
+
+Closing intuition.
+
+This example is simple, but it teaches a very important habit.
+
+When the matrix is diagonal, do not immediately think in terms of solving equations.
+Think in terms of reading the action directly.
+
+Repeated diagonal entries mean a larger eigenspace.
+Distinct diagonal entries separate the basis directions into different eigenspaces.
+And on each eigenspace, the operator becomes as simple as possible: just scalar multiplication.

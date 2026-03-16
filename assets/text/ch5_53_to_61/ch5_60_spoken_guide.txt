@@ -1,0 +1,137 @@
+Problem statement.
+
+This example shows an operator that is diagonalizable even though we do not know any nice exact formulas for its eigenvalues.
+
+What we do know is its minimal polynomial.
+And numerical approximations show that the roots of that minimal polynomial are all distinct.
+
+That is enough to conclude diagonalizability.
+
+What is this asking?
+
+This example is making an important conceptual point.
+
+To prove diagonalizability, you do not always need to explicitly solve for all the eigenvalues in closed form.
+
+What really matters is the structure of the minimal polynomial.
+
+If the minimal polynomial splits into distinct linear factors, then the operator is diagonalizable.
+
+So the emphasis is shifting away from “Can I write down the roots nicely?” and toward “Does the minimal polynomial have repeated factors or not?”
+
+Concrete example.
+
+Imagine you had a polynomial of degree five.
+
+You cannot solve it neatly by hand.
+But a computer tells you it has five different roots.
+
+That already tells you something decisive.
+
+The polynomial factors into five different linear pieces over the complex numbers.
+
+If that polynomial is the minimal polynomial of your operator, then the diagonalizability theorem applies immediately.
+
+So exact formulas are not the point.
+Distinctness is the point.
+
+Breaking down the statement.
+
+There are really three ingredients here.
+
+First, the minimal polynomial is known.
+That is the most important input.
+
+Second, the roots are approximately known.
+That information is not being used to produce exact symbolic diagonalization.
+It is only being used to see that the roots are different from one another.
+
+Third, the theorem from later in the chapter says:
+
+an operator is diagonalizable exactly when its minimal polynomial is a product of distinct linear factors.
+
+So once the roots are known to be distinct, the conclusion follows.
+
+Finding the right approach.
+
+The wrong instinct here would be to try to compute a full eigenbasis directly.
+
+That would be hard and not really the point.
+
+The right approach is much more conceptual.
+
+Look at the minimal polynomial.
+Ask whether it has repeated roots.
+
+If it does not, then diagonalizability follows from the theorem.
+
+So this example is really training you to use the minimal polynomial as a structural tool instead of always trying to solve the whole spectral problem explicitly.
+
+Game plan.
+
+Start from the known minimal polynomial.
+
+Use the approximate roots to see that all roots are distinct.
+
+Conclude that the polynomial splits into distinct linear factors over the complex numbers.
+
+Then apply the diagonalizability criterion based on the minimal polynomial.
+
+Solution.
+
+We are told what the minimal polynomial is.
+
+That means we already know the key polynomial relation satisfied by the operator.
+
+We are also told approximate values of the roots.
+
+Now look at those approximations.
+
+The important observation is not their exact decimal form.
+The important observation is that they are all different.
+
+There are five roots listed, and no two of them match.
+
+So the minimal polynomial has five distinct roots.
+
+Because we are over the complex numbers, that means the minimal polynomial factors completely into linear terms, and none of those linear terms repeats.
+
+Now use the theorem from the chapter.
+
+That theorem says an operator is diagonalizable if and only if its minimal polynomial is a product of distinct linear factors.
+
+We have exactly that situation.
+
+Therefore the operator is diagonalizable.
+
+Why this example is philosophically important.
+
+Many students initially think diagonalization is all about solving eigenvalue equations exactly.
+
+This example shows that the real structural object is the minimal polynomial.
+
+The exact roots may be ugly.
+They may not have pleasant closed forms.
+That does not matter.
+
+What matters is whether the minimal polynomial repeats a factor.
+
+No repeated factor means diagonalizable.
+Repeated factor means obstruction.
+
+Alternative viewpoint.
+
+You can think of the minimal polynomial as measuring how entangled the operator still is.
+
+If the minimal polynomial has repeated roots, then some eigenvalue direction is still tangled up with something else.
+
+If it has only distinct roots, that entanglement is gone, and diagonalization is possible.
+
+Closing intuition.
+
+This example is teaching a mature viewpoint.
+
+Diagonalizability is not fundamentally about finding pretty formulas for eigenvalues.
+It is about the factorization pattern of the minimal polynomial.
+
+Once you understand that, a lot of operators become easier to classify even when explicit exact computation is difficult.

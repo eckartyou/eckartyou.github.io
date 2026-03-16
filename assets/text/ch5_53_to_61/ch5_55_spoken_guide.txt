@@ -1,0 +1,187 @@
+Problem statement.
+
+This theorem gives four equivalent ways to recognize diagonalizability.
+
+It says an operator is diagonalizable exactly when the space has a basis of eigenvectors.
+That is also exactly when the whole space is the direct sum of the eigenspaces.
+And that is also exactly when the dimensions of the eigenspaces add up to the dimension of the whole space.
+
+What is this asking?
+
+This is one of the central theorems of the chapter.
+
+It is taking one idea, diagonalizability, and showing that it can be recognized in several different languages.
+
+There is matrix language.
+There is basis language.
+There is subspace decomposition language.
+There is dimension counting language.
+
+The theorem says all of these are really talking about the same phenomenon.
+
+That matters because in practice, you usually do not prove diagonalizability by staring at the definition.
+You use whichever equivalent condition is easiest to check.
+
+Concrete example.
+
+Imagine a three dimensional operator with two independent eigenvectors for one eigenvalue and one independent eigenvector for another eigenvalue.
+
+Then the eigenspace for the first eigenvalue contributes two dimensions.
+The eigenspace for the second contributes one more.
+
+Together that gives all three dimensions of the space.
+
+So the whole space is built out of eigenspace pieces.
+
+That means there is a basis of eigenvectors.
+That means the operator is diagonalizable.
+
+And in one example you can already see all four conditions lining up.
+
+Breaking down the statement.
+
+Let us name the four conditions conceptually.
+
+The first is the original definition:
+there is some basis in which the matrix is diagonal.
+
+The second is the most practical reformulation:
+the space has a basis consisting of eigenvectors.
+
+The third says the whole space is exactly the direct sum of the eigenspaces.
+That means every vector can be written uniquely as a sum of pieces, each piece coming from one eigenspace.
+
+The fourth is the dimension version.
+The eigenspaces collectively contribute enough dimensions to account for the whole space.
+
+The theorem is saying these are not four unrelated observations.
+They are four different windows onto the same structure.
+
+Finding the right approach.
+
+The proof becomes much easier if you organize it in a sequence instead of trying to prove everything at once.
+
+Start with the equivalence between a diagonal matrix and a basis of eigenvectors.
+That part is almost immediate once you understand what a diagonal matrix means.
+
+Then move from a basis of eigenvectors to a direct sum of eigenspaces.
+That uses the earlier theorem saying sums of eigenspaces for distinct eigenvalues are direct.
+
+Then a direct sum immediately gives a dimension formula.
+
+Finally, if the dimensions add up correctly, choose bases inside each eigenspace and glue them together.
+Because different eigenspaces combine directly, the combined list is independent.
+And because the count matches the whole dimension, the combined list is a basis.
+
+So the proof is really a loop:
+
+definition,
+eigenvector basis,
+direct sum decomposition,
+dimension count,
+back to eigenvector basis.
+
+Game plan.
+
+First, explain why diagonal matrix and eigenvector basis are the same idea written in two different ways.
+
+Second, show that if a basis consists of eigenvectors, then every vector in the space is built from eigenspace pieces.
+
+Third, use the direct-sum theorem for distinct eigenspaces.
+
+Fourth, convert that to a dimension statement.
+
+Fifth, reverse the argument by choosing bases inside each eigenspace and combining them.
+
+Solution.
+
+Start with the equivalence between diagonal form and a basis of eigenvectors.
+
+Suppose the operator is diagonalizable.
+
+That means there is some basis in which the matrix is diagonal.
+
+What does diagonal mean?
+
+It means each basis vector is sent to a scalar multiple of itself.
+
+But that is exactly the definition of being an eigenvector.
+
+So a diagonal matrix automatically gives a basis of eigenvectors.
+
+Now go the other way.
+
+Suppose the space already has a basis of eigenvectors.
+
+Then the operator sends each basis vector to a scalar multiple of itself.
+
+That means the matrix in that basis has only diagonal entries and no off-diagonal mixing.
+
+So the matrix is diagonal.
+
+That proves the first equivalence.
+
+Now assume we have a basis of eigenvectors.
+
+Every vector in the whole space is a linear combination of basis vectors.
+Each basis vector lies in one of the eigenspaces.
+
+So every vector in the whole space lies in the sum of the eigenspaces.
+
+That shows the whole space is at least the sum of the eigenspaces.
+
+But from the earlier theorem, eigenspaces for distinct eigenvalues form a direct sum.
+
+So the whole space is not just a sum of eigenspaces.
+It is a direct sum of eigenspaces.
+
+Now once you know the whole space is a direct sum of eigenspaces, the dimension formula follows immediately.
+
+For a direct sum, dimensions add.
+So the dimension of the whole space equals the sum of the dimensions of the eigenspaces.
+
+Now reverse direction.
+
+Suppose the dimensions of the eigenspaces add up to the dimension of the whole space.
+
+Choose a basis inside each eigenspace.
+
+Now take all of those basis vectors together in one long list.
+
+Why is that list linearly independent?
+
+Inside each eigenspace, the chosen vectors are independent because they form a basis there.
+Across different eigenspaces, the earlier direct-sum theorem prevents cross-cancellation.
+
+So the whole combined list is independent.
+
+How many vectors are in the list?
+
+Exactly as many as the sum of the eigenspace dimensions.
+And by assumption, that equals the dimension of the whole space.
+
+A linearly independent list with exactly as many vectors as the dimension of the space must be a basis.
+
+So we have found a basis of eigenvectors.
+
+And once you have a basis of eigenvectors, the operator is diagonalizable.
+
+That completes the circle.
+
+Why this theorem is so useful.
+
+This theorem is the working toolkit for diagonalizability.
+
+Sometimes the easiest thing is to build a basis of eigenvectors.
+Sometimes it is easier to show the eigenspaces fill the whole space.
+Sometimes a dimension count is fastest.
+
+This theorem lets you move freely among those viewpoints.
+
+Closing intuition.
+
+Diagonalizability means the operator does not mix together the basic directions of the space.
+Instead, the space splits into clean eigenspace pieces.
+
+This theorem tells you how to recognize that splitting from several angles.
+That is why it is one of the most important results in the whole chapter.

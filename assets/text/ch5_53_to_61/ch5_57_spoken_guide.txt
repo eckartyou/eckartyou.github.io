@@ -1,0 +1,147 @@
+Problem statement.
+
+This example gives an operator on three dimensional space that is upper triangular but not diagonalizable.
+
+It shifts coordinates to the left and eventually kills everything.
+
+The example says zero is its only eigenvalue, and the corresponding eigenspace is only one dimensional.
+
+So the operator does not have enough eigenvectors to form a basis.
+
+What is this asking?
+
+This example is meant as a warning.
+
+Upper triangular does not mean diagonalizable.
+
+Those ideas are related, but they are not the same.
+
+A matrix can already be in upper triangular form and still fail to have enough eigenvectors.
+
+So the real issue is not whether the matrix looks somewhat simple.
+The real issue is whether the space has a full basis of eigenvectors.
+
+Concrete example.
+
+Take a vector with three coordinates.
+
+Apply the operator once.
+The second coordinate moves into the first slot.
+The third coordinate moves into the second slot.
+And the last slot becomes zero.
+
+Apply the operator again.
+Now only the old third coordinate survives, sitting in the first slot.
+
+Apply the operator a third time.
+Everything becomes zero.
+
+So repeated application wipes out every vector.
+
+That already strongly suggests that zero is the only eigenvalue.
+
+It also suggests that the operator is not behaving like a clean scaling map in many different directions.
+
+Breaking down the statement.
+
+There are two different ideas the example wants you to see.
+
+First, the matrix is upper triangular.
+So its diagonal entries are all zero.
+That already tells you zero is the only eigenvalue.
+
+Second, having only one eigenvalue is not automatically a problem.
+What matters is the size of its eigenspace.
+
+If the eigenspace were three dimensional, then the operator would actually be zero and would be diagonalizable.
+
+But here the eigenspace is only one dimensional.
+
+That is far too small to produce a basis for a three dimensional space.
+
+Finding the right approach.
+
+There are two natural routes.
+
+One route is quick:
+read the eigenvalue from the triangular matrix.
+
+The other route is more instructive:
+solve directly for the eigenvectors belonging to zero.
+
+The second route is better pedagogically, because it shows exactly where the shortage of eigenvectors comes from.
+
+Game plan.
+
+First, understand the action of the operator as a coordinate shift.
+
+Second, identify zero as the only eigenvalue.
+
+Third, solve the equation for the zero eigenspace.
+
+Fourth, compare the dimension of that eigenspace with the dimension of the whole space.
+
+Solution.
+
+Start by understanding the operator itself.
+
+It takes a vector with three coordinates and sends it to a new vector whose first coordinate is the old second one, whose second coordinate is the old third one, and whose third coordinate is zero.
+
+So this operator is not preserving coordinate directions by scaling them.
+It is moving information across coordinates.
+
+That already hints that diagonalization may fail.
+
+Now identify the eigenvalues.
+
+Because the matrix is upper triangular and all diagonal entries are zero, the only eigenvalue is zero.
+
+So if the operator is going to be diagonalizable, all three dimensions would somehow have to come from the zero eigenspace.
+
+Now compute that eigenspace directly.
+
+To be in the zero eigenspace means the operator sends the vector to zero.
+
+So ask:
+
+Which vectors are killed in one step?
+
+The output records the old second coordinate in the first slot and the old third coordinate in the second slot.
+
+Therefore, for the output to be the zero vector, the old second and third coordinates must already have been zero.
+
+The first coordinate is unconstrained, because the operator does not use it at all.
+
+So the zero eigenspace consists exactly of vectors with only a first coordinate and nothing in the second or third slots.
+
+That is a one dimensional line.
+
+Now compare dimensions.
+
+The whole space has dimension three.
+But the only eigenspace available has dimension one.
+
+So there is no way to get a basis of eigenvectors.
+
+That means the operator is not diagonalizable.
+
+Why this example matters.
+
+This is a model example of a non-diagonalizable operator.
+
+It has an eigenvalue.
+It has eigenvectors.
+It even has an upper triangular matrix.
+
+What it does not have is enough eigenvectors.
+
+That is the precise failure.
+
+Closing intuition.
+
+Diagonalizable operators act by scaling along enough independent directions to build the whole space.
+
+This operator does something different.
+It drags coordinates along a chain and eventually kills them.
+
+That chain behavior is exactly the kind of thing diagonalization cannot capture.

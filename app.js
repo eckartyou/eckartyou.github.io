@@ -1,6 +1,7 @@
 const sections = [
   {
     id: "5d",
+    shortLabel: "5D",
     title: "Section 5D",
     caption: "Diagonalizability-focused exercises with full narration and current mp3s.",
     problems: [
@@ -20,6 +21,7 @@ const sections = [
   },
   {
     id: "5e",
+    shortLabel: "5E",
     title: "Section 5E",
     caption: "Commuting operators, invariant subspaces, and simultaneous structure.",
     problems: [
@@ -30,21 +32,35 @@ const sections = [
       { key: "5e_ex8", label: "Exercise 5E.8", summary: "Choosing a monomial basis so both partial derivatives become upper triangular.", audioReady: true },
     ],
   },
+  {
+    id: "ch5_53_to_61",
+    shortLabel: "53-61",
+    title: "Chapter 5 Guides, 53 to 61",
+    caption: "Earlier spoken guides and text handoffs for the Chapter 5 textbook results around 53 through 61.",
+    problems: [
+      { key: "ch5_53", label: "Chapter 5.53", summary: "Spoken guide for result 5.53.", audioReady: true, audioFile: "ch5_53_spoken_guide.mp3", textFile: "ch5_53_spoken_guide.txt" },
+      { key: "ch5_54", label: "Chapter 5.54", summary: "Spoken guide for result 5.54.", audioReady: true, audioFile: "ch5_54_spoken_guide.mp3", textFile: "ch5_54_spoken_guide.txt" },
+      { key: "ch5_55", label: "Chapter 5.55", summary: "Spoken guide for result 5.55.", audioReady: true, audioFile: "ch5_55_spoken_guide.mp3", textFile: "ch5_55_spoken_guide.txt" },
+      { key: "ch5_57", label: "Chapter 5.57", summary: "Spoken guide for result 5.57.", audioReady: true, audioFile: "ch5_57_spoken_guide.mp3", textFile: "ch5_57_spoken_guide.txt" },
+      { key: "ch5_58", label: "Chapter 5.58", summary: "Spoken guide for result 5.58.", audioReady: true, audioFile: "ch5_58_spoken_guide.mp3", textFile: "ch5_58_spoken_guide.txt" },
+      { key: "ch5_59", label: "Chapter 5.59", summary: "Spoken guide text is available; mp3 is not copied yet.", audioReady: false, audioFile: "ch5_59_spoken_guide.mp3", textFile: "ch5_59_spoken_guide.txt" },
+      { key: "ch5_60", label: "Chapter 5.60", summary: "Spoken guide text is available; mp3 is not copied yet.", audioReady: false, audioFile: "ch5_60_spoken_guide.mp3", textFile: "ch5_60_spoken_guide.txt" },
+      { key: "ch5_61", label: "Chapter 5.61", summary: "Spoken guide text is available; mp3 is not copied yet.", audioReady: false, audioFile: "ch5_61_spoken_guide.mp3", textFile: "ch5_61_spoken_guide.txt" },
+    ],
+  },
 ];
 
 const textRoot = {
   "5d": "./assets/text/5d",
   "5e": "./assets/text/5e",
+  "ch5_53_to_61": "./assets/text/ch5_53_to_61",
 };
 
 const audioRoot = {
   "5d": "./assets/audio/5d",
   "5e": "./assets/audio/5e",
+  "ch5_53_to_61": "./assets/audio/ch5_53_to_61",
 };
-
-function inferPrefix(key) {
-  return key.startsWith("5d") ? "5d" : "5e";
-}
 
 function buildPrompt(problem, narration) {
   return [
@@ -89,20 +105,19 @@ function createSection(section) {
   grid.className = "problem-grid";
 
   for (const problem of section.problems) {
-    grid.appendChild(createCard(problem, section.id));
+    grid.appendChild(createCard(problem, section));
   }
 
   container.appendChild(grid);
   return container;
 }
 
-function createCard(problem, sectionId) {
+function createCard(problem, section) {
   const template = document.getElementById("problem-card-template");
   const fragment = template.content.cloneNode(true);
-  const card = fragment.querySelector(".problem-card");
-  const prefix = inferPrefix(problem.key);
-  const mp3Url = `${audioRoot[prefix]}/${problem.key}.mp3`;
-  const textUrl = `${textRoot[prefix]}/${problem.key}_narration.txt`;
+  const baseId = section.id;
+  const mp3Url = `${audioRoot[baseId]}/${problem.audioFile ?? `${problem.key}.mp3`}`;
+  const textUrl = `${textRoot[baseId]}/${problem.textFile ?? `${problem.key}_narration.txt`}`;
 
   const title = fragment.querySelector("h2");
   const sectionLabel = fragment.querySelector(".section-label");
@@ -118,7 +133,7 @@ function createCard(problem, sectionId) {
   const copyTextButton = fragment.querySelector(".copy-text-button");
 
   title.textContent = problem.label;
-  sectionLabel.textContent = sectionId.toUpperCase();
+  sectionLabel.textContent = section.shortLabel;
   summary.textContent = problem.summary;
   rawTextLink.href = textUrl;
 
