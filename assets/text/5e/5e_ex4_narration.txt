@@ -1,0 +1,47 @@
+Problem statement.
+
+We are asked whether every diagonal matrix commutes with every upper-triangular matrix of the same size.
+
+What is the right instinct here?
+
+Be suspicious. A diagonal matrix is simple, and an upper-triangular matrix is structured, but that does not mean they commute.
+
+Concrete example.
+
+In two dimensions, take a diagonal matrix with different diagonal entries, say one and two. Take an upper-triangular matrix with a single nonzero entry above the diagonal.
+
+When you multiply in one order, that upper-right entry gets scaled by the first diagonal number.
+
+When you multiply in the other order, the same upper-right entry gets scaled by the second diagonal number.
+
+Those numbers are different, so the products are different.
+
+Breaking the problem down.
+
+Left multiplication by a diagonal matrix scales rows.
+
+Right multiplication by a diagonal matrix scales columns.
+
+A nonzero off-diagonal entry in an upper-triangular matrix feels both effects differently unless the matching diagonal entries happen to be equal.
+
+Finding the right approach.
+
+The problem allows a proof or a counterexample. A two-by-two counterexample is the fastest and clearest route.
+
+Game plan.
+
+Choose the smallest possible matrices with different diagonal scalars and one nonzero entry above the diagonal. Multiply both ways and compare.
+
+Solution.
+
+Take the diagonal matrix with entries one and two, and take the strictly upper-triangular matrix with a one in the upper-right corner.
+
+In the product where the diagonal matrix is on the left, the upper-right entry stays one.
+
+In the product where the diagonal matrix is on the right, the upper-right entry becomes two.
+
+The products are different, so the matrices do not commute.
+
+Therefore the statement is false.
+
+The lesson is that diagonal matrices do not commute with all upper-triangular matrices. They commute only with those whose off-diagonal pattern is compatible with the diagonal scalars.

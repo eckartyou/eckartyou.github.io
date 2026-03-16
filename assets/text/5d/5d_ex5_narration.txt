@@ -1,0 +1,53 @@
+Problem statement.
+
+We want to prove that an operator on a finite-dimensional complex vector space is diagonalizable if and only if, for every complex scalar, the space splits as a direct sum of the eigenspace for that scalar and the range of the shifted operator.
+
+What is this really saying?
+
+For a fixed scalar, the shifted operator measures how far the original operator is from acting like multiplication by that scalar. Its null space is exactly the eigenspace for that scalar. So the condition says that for every scalar, the space breaks cleanly into the vectors that already behave like that scalar and the vectors produced by the shift.
+
+Why is that related to diagonalizability?
+
+Because non-diagonalizable behavior comes from generalized eigenvectors. Those are vectors that are not actual eigenvectors but become eigenvectors after one more application of the shifted operator. In that situation, a nonzero vector can lie both in the null space and in the range of the shift. That overlap is exactly what a direct sum forbids.
+
+Concrete example.
+
+If an operator is already diagonal, then for any chosen scalar, the shifted operator is also diagonal. The coordinates where the diagonal equals that scalar form the null space. The coordinates where it does not equal that scalar form the range. So the space splits cleanly.
+
+On the other hand, think about a Jordan block. For its eigenvalue, there is an actual eigenvector, but there is also a generalized eigenvector whose image under the shift is that eigenvector. So the eigenspace and the range overlap. That is precisely why diagonalization fails.
+
+Breaking the problem down.
+
+The forward direction is easy. If the operator is diagonalizable, then subtracting any scalar multiple of the identity keeps the same eigenvectors. So every shift is diagonalizable too. Then the previous exercise applies to each shift: the space equals null space direct sum range.
+
+The reverse direction is deeper. If the operator is not diagonalizable, then its minimal polynomial has a repeated root. Call that root lambda. That repeated root means there is a short Jordan chain: a nonzero vector is produced by the shift, and that same vector is killed by the shift. In other words, there is a nonzero vector in the intersection of the null space and the range of that shift.
+
+Finding the right approach.
+
+The forward direction should not be done from scratch. The right idea is to reduce it to the earlier theorem about diagonalizable operators splitting into null space plus range.
+
+For the converse, the right language is repeated roots of the minimal polynomial. That is the cleanest way to manufacture the bad overlap.
+
+Game plan.
+
+Forward: fix a scalar, shift the operator, note that the shift is diagonalizable, and apply the earlier result.
+
+Reverse: argue by contrapositive. Assume the operator is not diagonalizable. Use a repeated root of the minimal polynomial to build a nonzero vector that lies both in the null space and in the range of one shifted operator. Then the direct sum condition fails for that scalar.
+
+Solution.
+
+Suppose first that the operator is diagonalizable. Fix any scalar. The shifted operator has exactly the same eigenvectors, with all eigenvalues shifted by that scalar. So the shifted operator is also diagonalizable. By the earlier theorem, any diagonalizable operator splits its space into null space direct sum range. Applying that statement to the shift gives the desired decomposition for every scalar.
+
+Now for the converse, assume the decomposition holds for every scalar and prove the operator is diagonalizable. It is enough to argue by contrapositive.
+
+So assume the operator is not diagonalizable. Because the space is complex and finite-dimensional, the minimal polynomial splits into linear factors. Since the operator is not diagonalizable, one of those factors repeats. Call the repeated root lambda.
+
+That repeated factor means the minimal polynomial contains the square of the shifted factor. Remove one copy. The remaining polynomial does not kill the operator, otherwise the minimal polynomial would not be minimal. So there is some vector on which that shortened operator produces something nonzero.
+
+Now apply one copy of the shift to that vector after the shortened polynomial. The result is a nonzero vector. By construction it lies in the range of the shift. And because the full minimal polynomial contains two copies of the shift, applying the shift one more time kills it. So it also lies in the null space of the shift.
+
+Therefore the null space and range of that shifted operator have a nonzero intersection. A direct sum is impossible.
+
+So if the direct-sum decomposition holds for every scalar, the operator must be diagonalizable.
+
+The core lesson is that diagonalizable operators have no hidden Jordan chains, and the condition in the problem is exactly a way of detecting their absence.

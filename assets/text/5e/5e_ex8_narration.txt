@@ -1,0 +1,45 @@
+Problem statement.
+
+We are working on the space of all polynomials in two variables of total degree at most three. We want one basis in which both partial-derivative operators have upper-triangular matrices.
+
+What is the core idea?
+
+Differentiate with respect to either variable and total degree goes down by one, unless the derivative becomes zero. So if we order basis elements by increasing total degree, each derivative sends a basis vector into the span of earlier basis vectors.
+
+That is exactly the pattern that produces upper-triangular matrices.
+
+Concrete example.
+
+In degree at most two, if we list the monomials as one, then the linear terms, then the quadratic terms, every derivative lands earlier in the list. The degree-three case works the same way; it just has one more layer.
+
+Breaking the problem down.
+
+A natural basis of the space is the monomial basis.
+
+Order it by total degree: first the constant term, then degree one monomials, then degree two monomials, then degree three monomials.
+
+The partial derivative with respect to x lowers the x-exponent by one when possible, so total degree drops by one.
+
+The partial derivative with respect to y does the same for the y-exponent.
+
+Therefore every image is either zero or a multiple of a monomial of smaller total degree, which appears earlier in the ordered list.
+
+Finding the right approach.
+
+This is a direct construction problem. No abstract theorem is needed once you see the right ordering.
+
+Game plan.
+
+Choose the standard monomial basis ordered by total degree. Then check that both partial derivatives always move backward in that ordering.
+
+Solution.
+
+Use the basis consisting of the constant, then the degree-one monomials, then the degree-two monomials, then the degree-three monomials. One convenient order is the standard monomial order grouped by degree.
+
+Now examine the first derivative operator. Differentiating any nonconstant monomial with respect to x lowers total degree by one, and constants go to zero. So every output is a scalar multiple of an earlier basis vector.
+
+The same statement holds for the derivative with respect to y. It also lowers total degree by one or gives zero.
+
+Since both operators send each basis vector into the span of earlier basis vectors, both matrices are upper triangular in this basis.
+
+The lesson is that upper-triangular form often comes from finding a grading or filtration that your operators always move downward through. Here the grading is total degree.

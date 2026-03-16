@@ -1,0 +1,53 @@
+Problem statement.
+
+We need to prove that the vector space of all linear operators on a finite-dimensional space has a basis consisting entirely of diagonalizable operators.
+
+What is this really saying?
+
+It does not say every operator is diagonalizable. That is false.
+
+It says something subtler and stronger in a different direction: even though many individual operators are not diagonalizable, the whole operator space can still be spanned by diagonalizable ones, and in fact by a full basis of them.
+
+Concrete example.
+
+In dimension two, the four matrix-unit operators form the standard basis of all operators. Instead of keeping the off-diagonal matrix units themselves, replace each one by a small idempotent operator made from a diagonal unit plus that off-diagonal unit. Idempotent operators are diagonalizable. So we get a new basis made from diagonalizable pieces.
+
+Breaking the problem down.
+
+Start with the standard basis of operator space given by the matrix units. Each one picks out a single basis vector of the original space and sends it to another basis vector, killing the rest.
+
+The diagonal matrix units are already idempotent, so they are diagonalizable.
+
+The trick is what to do with the off-diagonal matrix units. Replace the unit in position j k by the sum of the diagonal unit in row j and that off-diagonal unit. That new operator is idempotent as well.
+
+Why is it idempotent? Because it fixes the j-th basis vector, sends the k-th basis vector to the j-th one, and kills everything else. Applying it twice does exactly the same thing as applying it once.
+
+So now we have the right kind of operators. The only remaining task is to show that they still form a basis.
+
+Finding the right approach.
+
+This is a construction problem. The best method is to start from a known basis and modify it in a controlled way.
+
+Game plan.
+
+Choose a basis of the original space. Build the standard matrix-unit basis of operator space. Keep the diagonal units. Replace each off-diagonal unit by the matching idempotent sum. Show every new operator is diagonalizable. Then prove the family is linearly independent by comparing coefficients back in the old matrix-unit basis.
+
+Solution.
+
+Fix a basis of the original space and let the standard matrix units be the corresponding basis of operator space.
+
+For each diagonal position, keep that diagonal matrix unit.
+
+For each off-diagonal position, take the sum of the diagonal unit in the same row and the off-diagonal unit.
+
+Every operator in this new family is idempotent. The diagonal ones are obviously idempotent. The mixed ones are idempotent because applying them once already lands in a direction they fix. And every idempotent operator is diagonalizable.
+
+Now prove linear independence. Write a linear combination of the new family equal to zero and expand each new operator back in terms of the old matrix units.
+
+Each off-diagonal matrix unit appears in only one place in that expansion, so its coefficient must be zero. Once all off-diagonal coefficients vanish, only the diagonal matrix units remain, and those are linearly independent too. So every coefficient is zero.
+
+The family has exactly as many operators as the dimension of the full operator space. Therefore a linearly independent family of that size is a basis.
+
+So the entire operator space has a basis consisting of diagonalizable operators.
+
+The lesson is that a vector space can have a basis made of very nice elements even when many other elements of the space are not nice at all.

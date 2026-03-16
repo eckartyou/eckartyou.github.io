@@ -1,0 +1,49 @@
+Problem statement.
+
+We need an operator on complex three-space whose eigenvalues include six and seven, but which is not diagonalizable in any basis.
+
+What is this really asking?
+
+We need some eigenvectors, but not enough of them to form a basis. The standard way to force that is to introduce a Jordan block for one repeated eigenvalue.
+
+Concrete example.
+
+Take a matrix with a two-by-two Jordan block for six and a one-by-one block for seven. In ordinary matrix form, that means six and six on the first two diagonal positions, seven on the last diagonal position, and a one just above the diagonal inside the six block.
+
+Why is this a good example?
+
+The diagonal entries tell us the eigenvalues are six and seven. The extra one above the diagonal is exactly what prevents diagonalization. It creates a repeated eigenvalue with only one eigenvector instead of two independent ones.
+
+Breaking the problem down.
+
+For a three-dimensional operator to be diagonalizable, we need three linearly independent eigenvectors.
+
+The eigenspace for seven will be one-dimensional in this example.
+
+The trouble comes from the eigenvalue six. Because of the Jordan block, its eigenspace is only one-dimensional even though six appears twice on the diagonal.
+
+So altogether we get only two independent eigenvectors, not three.
+
+Finding the right approach.
+
+Do not search randomly. Build the failure on purpose. Repeat one eigenvalue in a Jordan block and keep the other eigenvalue separate.
+
+Game plan.
+
+Define the operator by the Jordan-block matrix. Verify that six and seven are eigenvalues. Then compute the two eigenspaces and count their dimensions.
+
+Solution.
+
+Use the operator whose matrix is the Jordan block for six together with a separate seven block.
+
+Because the matrix is upper triangular, its eigenvalues are exactly the diagonal entries. So the distinct eigenvalues are six and seven.
+
+Now solve for the eigenspace of six. The equations force all but the first coordinate to be zero. So the eigenspace for six is one-dimensional.
+
+Next solve for the eigenspace of seven. The equations force the first two coordinates to be zero. So the eigenspace for seven is also one-dimensional.
+
+Therefore the total dimension of the eigenspaces for the distinct eigenvalues is two, which is less than the ambient dimension three. There are not enough eigenvectors to form a basis.
+
+So the operator has eigenvalues six and seven but is not diagonalizable.
+
+The underlying lesson is that repeated eigenvalues are not the problem by themselves. The real problem is when a repeated eigenvalue does not bring enough eigenvectors with it, and a Jordan block is the cleanest way to make that happen.

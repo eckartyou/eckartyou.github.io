@@ -1,0 +1,73 @@
+Problem statement.
+
+We are given three related claims about an operator on a finite-dimensional complex vector space.
+
+In the first claim, the fourth power of the operator is the identity, and we must prove the operator is diagonalizable.
+
+In the second claim, the fourth power of the operator equals the operator itself, and again we must prove the operator is diagonalizable.
+
+In the third claim, we are asked for an operator on complex two-space whose square equals itself, but which is not diagonalizable.
+
+What is this really asking?
+
+The first two parts are asking whether a polynomial equation can force diagonalizability. The answer is yes when the polynomial has no repeated roots. The reason is that the minimal polynomial of the operator must divide any polynomial that annihilates the operator. So if the operator satisfies a polynomial whose roots are all different, then the minimal polynomial also has only distinct roots, and that is exactly the criterion for diagonalizability.
+
+The third part is testing whether we understand that principle deeply enough to notice a trap. An operator whose square equals itself is called idempotent. Every idempotent operator is diagonalizable. So the requested counterexample does not exist. The right response is to explain why it cannot exist.
+
+Concrete example.
+
+For the first part, think of a diagonal operator that acts by one on one coordinate and by the imaginary unit on another coordinate. If you apply that operator four times, each diagonal entry becomes one, so the fourth power is the identity. This is already diagonal, so of course it is diagonalizable.
+
+For the second part, think of a diagonal operator that acts by zero on one coordinate and by one on the other. Applying it four times changes nothing beyond the first application, so the fourth power equals the operator. Again, the operator is already diagonal.
+
+For the third part, think of projection onto a line. Applying a projection twice does the same thing as applying it once. So projections are idempotent. But projections have only the eigenvalues zero and one, with no repeated root in the polynomial that kills them. That strongly suggests they are diagonalizable, and in fact they are.
+
+Breaking the statement down.
+
+The real engine is the minimal polynomial. It is the monic polynomial of smallest degree that kills the operator. If some other polynomial also kills the operator, then the minimal polynomial has to divide it.
+
+Now look at the first operator equation. Saying the fourth power is the identity means the operator is killed by the polynomial obtained by taking the fourth power and then subtracting one. Over the complex numbers, that polynomial splits completely into four different linear factors. None of those roots repeat.
+
+Now look at the second operator equation. Saying the fourth power equals the operator means the operator is killed by the polynomial obtained by taking the fourth power and subtracting the variable itself. Over the complex numbers, that also splits completely into distinct linear factors. Again there are no repeated roots.
+
+Now look at the idempotent equation. Saying the square equals the operator means the operator is killed by the polynomial that factors as the variable times the variable minus one. Those are two different roots. So an idempotent operator also has minimal polynomial with distinct roots.
+
+Finding the right approach.
+
+The natural temptation is to start hunting for eigenvectors directly. That is not the clean way here. The problem already hands us polynomial identities. That is a strong hint that the minimal polynomial criterion is the intended route.
+
+So the right thought process is:
+
+First, rewrite the operator equation as a polynomial annihilating the operator.
+
+Next, factor that polynomial over the complex numbers.
+
+Then, notice whether the roots are all distinct.
+
+Finally, pass that distinct-root property to the minimal polynomial and invoke the diagonalizability criterion.
+
+Game plan.
+
+For the first part, use the polynomial coming from fourth power minus identity. Factor it completely over the complex numbers and observe that the roots are all different.
+
+For the second part, use the polynomial coming from fourth power minus the operator. Factor it completely, again getting only distinct roots.
+
+For the third part, explain that any operator whose square equals itself is killed by a polynomial with two distinct roots, so such an operator must be diagonalizable. Therefore no counterexample can exist.
+
+Solution.
+
+Start with the first part.
+
+If the fourth power of the operator is the identity, then moving everything to one side gives a polynomial relation of degree four. So the operator is annihilated by the polynomial whose roots are the four fourth roots of one. Because we are working over the complex numbers, that polynomial splits into four different linear factors. The minimal polynomial must divide it. A divisor of a polynomial with no repeated root also has no repeated root. Therefore the minimal polynomial has distinct linear factors. By the standard criterion, the operator is diagonalizable.
+
+Now the second part.
+
+If the fourth power equals the operator, then again moving everything to one side gives a polynomial relation. Over the complex numbers, that polynomial splits into four different linear factors: zero, one, and the two non-real cube roots of one. Again the roots are all distinct. Therefore the minimal polynomial has no repeated root, and again the operator is diagonalizable.
+
+Now the third part.
+
+Suppose the square equals the operator. Then the operator is annihilated by the polynomial that factors as the variable times the variable minus one. Those roots are zero and one, and they are distinct. So the minimal polynomial has distinct roots. Therefore the operator is diagonalizable.
+
+That means the requested example cannot exist, not just on complex two-space, but on any vector space over any field where this polynomial splits into distinct linear factors, and in particular over the complex numbers.
+
+The main takeaway is this. When an operator satisfies a polynomial equation, do not stare at the operator first. Stare at the polynomial. Its factorization tells you what the minimal polynomial is allowed to look like, and that often tells you diagonalizability almost immediately.

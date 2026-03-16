@@ -1,0 +1,67 @@
+Problem statement.
+
+This problem uses linear algebra to understand the Fibonacci sequence. We package two consecutive Fibonacci numbers into a vector, apply a fixed linear operator, diagonalize that operator, and from that recover the closed formula for the Fibonacci numbers.
+
+What is this really asking?
+
+The recursion says each new Fibonacci number is the sum of the previous two. The operator in the problem takes a pair and moves it forward one step in exactly that way. So repeated application of the operator is the same as repeatedly using the Fibonacci recursion.
+
+The point of diagonalization is that powers of a diagonalizable operator are easy. Once we know the eigenvectors and eigenvalues, applying the operator many times just raises the eigenvalues to powers.
+
+Concrete example.
+
+Start with the pair zero, one. That is the first two Fibonacci numbers.
+
+Apply the operator once and you get one, one.
+
+Apply it again and you get one, two.
+
+Apply it again and you get two, three.
+
+So the pattern is clear even before proving anything: the n-th power applied to the starting pair seems to give the pair consisting of the n-th and the next Fibonacci number.
+
+Breaking the problem down.
+
+The first part is just induction. If the operator sends one consecutive pair to the next consecutive pair, then repeated application tracks the whole sequence.
+
+The second part is the eigenvalue problem. Solve for a nonzero vector whose image is a scalar multiple of itself. This produces a quadratic equation with two real roots. Those two roots are the golden ratio and its conjugate.
+
+The third part is to build eigenvectors from those roots. Once the first coordinate is chosen, the second coordinate must match the eigenvalue, so each eigenvalue gives a natural eigenvector.
+
+The fourth part is the real payoff. Express the starting vector as a linear combination of the two eigenvectors. Then applying the operator n times simply raises the two eigenvalues to the n-th power. Reading off the first coordinate gives the closed formula known as Binet's formula.
+
+The fifth part uses the fact that the smaller eigenvalue has absolute value less than one. After dividing by square root five, its n-th power becomes a tiny error term, less than one half in absolute value. So the dominant term is always within one half of the actual Fibonacci number, which means the Fibonacci number is the nearest integer to that dominant term.
+
+Finding the right approach.
+
+The order of the problem is exactly the right order to solve it. First show the operator really does encode the recurrence. Then diagonalize. Then exploit powers of eigenvalues.
+
+Game plan.
+
+Prove the pair formula by induction.
+
+Solve for the two eigenvalues and their eigenvectors.
+
+Write the starting vector as a combination of those eigenvectors.
+
+Apply the n-th power and compare the first coordinate with the Fibonacci pair formula.
+
+Finally estimate the size of the term coming from the smaller eigenvalue.
+
+Solution.
+
+First, prove by induction that the n-th power of the operator applied to the starting vector gives the pair of consecutive Fibonacci numbers. The base case is immediate. For the inductive step, assume the statement for one n. Then one more application of the operator replaces the pair by the second entry and the sum of the two entries, which is exactly the next Fibonacci pair by the recurrence.
+
+Next, solve the eigenvalue equation. Requiring the image of a vector to be a scalar multiple of the vector leads to a quadratic relation for the scalar. Its two roots are the golden ratio and its conjugate.
+
+For each root, choose the matching eigenvector whose second coordinate equals the eigenvalue times the first. Those two eigenvectors are linearly independent because the eigenvalues are distinct. So they form a basis of the plane.
+
+Now expand the starting vector in that eigenbasis. Solving for the coefficients gives one positive contribution and one negative contribution, each scaled by one over square root five.
+
+Apply the operator n times. Because the basis vectors are eigenvectors, each coefficient is now multiplied by the corresponding eigenvalue to the n-th power.
+
+Compare the first coordinate of that result with the earlier induction formula for the n-th power of the operator applied to the starting vector. That first coordinate must equal the n-th Fibonacci number. This produces Binet's formula: one over square root five times the difference between the n-th powers of the two eigenvalues.
+
+Finally, the conjugate eigenvalue has absolute value strictly less than one. So after raising it to the n-th power and dividing by square root five, the error term is always smaller than one half. Therefore the main term coming from the golden ratio is always within one half of the exact Fibonacci number. Since the Fibonacci number is an integer, it must be the closest integer to that main term.
+
+The big lesson is that diagonalization turns a recursive process into an explicit formula. Instead of moving forward step by step forever, we solve the whole evolution at once.

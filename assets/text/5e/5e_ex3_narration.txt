@@ -1,0 +1,43 @@
+Problem statement.
+
+Two operators commute, and we want to show that for any polynomial in one of them, both the null space and the range of that polynomial operator are invariant under the other operator.
+
+What is this really asking?
+
+It is asking whether commuting with one operator automatically means respecting all the natural subspaces built from that operator. The answer is yes, because commuting with the operator forces commuting with every polynomial in that operator.
+
+Concrete example.
+
+If two diagonal matrices commute, then any polynomial in one of them is still diagonal, and the coordinate subspaces it kills or produces are obviously preserved by the other diagonal matrix. The general proof is the same idea without coordinates.
+
+Breaking the problem down.
+
+First, if two operators commute, then one of them commutes with every power of the other. That is an easy induction.
+
+Second, if it commutes with every power, then it commutes with every polynomial, because a polynomial is just a linear combination of powers.
+
+Third, once you know the commuting identity for the polynomial operator, the two invariance statements are mechanical.
+
+For the null space, start with a vector killed by the polynomial operator and push it through the other operator. The commutation identity shows the new vector is still killed.
+
+For the range, start with a vector that already came from the polynomial operator. Apply the other operator and slide it past the polynomial operator. The result is again an output of the polynomial operator.
+
+Finding the right approach.
+
+The proof is not really about null spaces and ranges separately. It is about the single identity saying the two operators commute after the polynomial is formed.
+
+Game plan.
+
+Prove commutation with powers. Then with the polynomial. Then do one short argument for the null space and one short argument for the range.
+
+Solution.
+
+Since the original operators commute, an induction shows that the second operator commutes with every power of the first.
+
+Therefore it commutes with any polynomial in the first operator as well.
+
+Now take a vector in the null space of that polynomial operator. Applying the polynomial after the second operator gives the same result as applying the second operator after the polynomial. But the polynomial already sends the original vector to zero, so the new vector is also sent to zero. Hence the null space is invariant.
+
+For the range, take a vector that can be written as the polynomial operator applied to something. Now apply the second operator. Using commutation, move the second operator past the polynomial operator. The result is once again the polynomial operator applied to a vector. So the image stays inside the range.
+
+The key message is that commuting propagates from the operator itself to every polynomial expression built from it.

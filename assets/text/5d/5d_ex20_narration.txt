@@ -1,0 +1,55 @@
+Problem statement.
+
+We must prove that an operator is diagonalizable if and only if its dual operator is diagonalizable.
+
+What is this asking?
+
+It asks whether diagonalizability survives when we pass from vectors to linear functionals. Since the dual operator is built from the original one and not chosen independently, it is reasonable to expect that major structural properties should match.
+
+There are two ways to think about it.
+
+One way is basis-based. If the original operator is diagonal in some basis, then the dual operator is diagonal in the dual basis.
+
+The other way is polynomial-based. If the original operator and the dual satisfy exactly the same polynomial equations, then they have the same minimal polynomial, and diagonalizability follows or fails together.
+
+The polynomial route is the clean proof.
+
+Concrete example.
+
+If an operator is diagonal with eigenvalues two and five, then on the dual basis the dual operator also acts diagonally with eigenvalues two and five. So at least in the simplest case the claim is obvious.
+
+Breaking the problem down.
+
+The key identity is that applying a polynomial to the dual operator is the same as taking the dual of that polynomial applied to the original operator.
+
+This works because dualization respects addition, respects scalar multiplication, and turns powers of the operator into powers of the dual.
+
+From that identity, whenever a polynomial kills the original operator it also kills the dual.
+
+For the reverse implication, we need one more fact: a nonzero operator has a nonzero dual. So if a polynomial kills the dual, it must already have killed the original operator.
+
+Therefore the original operator and the dual are annihilated by exactly the same polynomials.
+
+Finding the right approach.
+
+Once you hear minimal polynomial in a diagonalizability problem, that is usually the correct route. Here it is especially clean because equality of annihilating polynomials immediately gives equality of minimal polynomials.
+
+Game plan.
+
+Prove the polynomial identity. Prove that nonzero operators have nonzero duals. Conclude that the two operators have exactly the same annihilating polynomials and hence the same minimal polynomial. Then use the distinct-root criterion for diagonalizability.
+
+Solution.
+
+Take any polynomial. When you plug the dual operator into it, the result equals the dual of plugging the original operator into the polynomial. So polynomial relations transfer from one side to the other.
+
+If the polynomial kills the original operator, then its dual is the zero operator, so it kills the dual operator as well.
+
+Conversely, if the polynomial kills the dual operator, then the dual of the polynomial applied to the original operator is zero. But the only operator with zero dual is the zero operator itself. So the polynomial kills the original operator too.
+
+Thus the original operator and the dual operator satisfy exactly the same polynomial equations.
+
+In particular, each minimal polynomial annihilates the other operator, so each minimal polynomial divides the other. Since both are monic, they must be the same polynomial.
+
+Finally, diagonalizability is equivalent to the minimal polynomial having no repeated root. Because the minimal polynomial is the same on both sides, diagonalizability is equivalent on both sides too.
+
+The main message is that dualization changes the viewpoint, not the underlying polynomial structure.

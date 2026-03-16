@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Axler 5D and 5E Audio Study</title>
+    <meta
+      name="description"
+      content="Mobile-friendly study site for Axler 5D and 5E detailed narrations, audio, and ChatGPT voice handoff prompts."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <p class="eyebrow">Math 110 Study Site</p>
+        <h1>Axler 5D and 5E</h1>
+        <p class="hero-copy">
+          Phone-first access to the spoken intuition tracks, narration text,
+          and one-tap ChatGPT voice prompts.
+        </p>
+        <div class="hero-note">
+          <strong>Best flow:</strong> listen first, then tap
+          <em>Copy ChatGPT Prompt</em> and switch to ChatGPT voice on your
+          phone for interactive tutoring.
+        </div>
+      </header>
+
+      <main id="app"></main>
+    </div>
+
+    <template id="problem-card-template">
+      <article class="problem-card">
+        <div class="card-top">
+          <div>
+            <p class="section-label"></p>
+            <h2></h2>
+          </div>
+          <span class="status-badge"></span>
+        </div>
+
+        <p class="problem-summary"></p>
+
+        <div class="action-row">
+          <a class="action action-primary audio-link" target="_blank" rel="noopener">Play MP3</a>
+          <button class="action action-secondary copy-prompt-button" type="button">Copy ChatGPT Prompt</button>
+          <button class="action action-secondary narration-toggle" type="button">Show Narration</button>
+        </div>
+
+        <audio class="audio-player" controls preload="none"></audio>
+
+        <details class="narration-panel">
+          <summary>Read narration</summary>
+          <div class="narration-actions">
+            <a class="raw-text-link" target="_blank" rel="noopener">Open raw text</a>
+            <button class="copy-text-button" type="button">Copy narration text</button>
+          </div>
+          <pre class="narration-content">Loading…</pre>
+        </details>
+      </article>
+    </template>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>

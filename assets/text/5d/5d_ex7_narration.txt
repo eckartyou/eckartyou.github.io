@@ -1,0 +1,41 @@
+Problem statement.
+
+We are given an invertible operator and asked to prove that the eigenspace for a nonzero eigenvalue of the operator is exactly the eigenspace for the reciprocal eigenvalue of the inverse.
+
+What is this asking in plain language?
+
+It says that taking an inverse does not change the eigenvectors. It only changes the scaling factors, and it changes them by taking reciprocals.
+
+Concrete example.
+
+If an operator stretches one basis direction by two and another by five, then the inverse stretches those same directions by one half and one fifth. The directions are unchanged. Only the scale factors invert.
+
+Breaking the problem down.
+
+A vector belongs to the eigenspace for lambda exactly when applying the operator multiplies that vector by lambda.
+
+A vector belongs to the eigenspace for one over lambda of the inverse exactly when applying the inverse multiplies the vector by one over lambda.
+
+So the whole problem is just to show those two equations are equivalent.
+
+Finding the right approach.
+
+Because we want equality of two sets, the cleanest route is to prove two inclusions. One direction comes from applying the inverse. The other comes from applying the original operator.
+
+Game plan.
+
+Start with an eigenvector of the original operator and apply the inverse to both sides. Then reverse the argument.
+
+Solution.
+
+Take a nonzero vector that is an eigenvector of the operator with eigenvalue lambda. Apply the inverse to both sides of the eigenvalue equation. The inverse cancels the operator on one side and pulls through the scalar on the other side. After dividing by lambda, you get that the same vector is an eigenvector of the inverse with eigenvalue one over lambda.
+
+That proves one inclusion.
+
+For the reverse inclusion, start with a nonzero vector that is an eigenvector of the inverse with eigenvalue one over lambda. Apply the original operator to both sides. The operator cancels the inverse on one side, and multiplying through by lambda gives back the original eigenvalue equation.
+
+That proves the other inclusion.
+
+Therefore the two eigenspaces are equal.
+
+The conceptual takeaway is very simple and very useful: invertible operators keep their eigenvectors and reciprocate their nonzero eigenvalues.

@@ -1,0 +1,39 @@
+Problem statement.
+
+We are asked to show that the total dimension of all eigenspaces corresponding to distinct nonzero eigenvalues is at most the dimension of the range.
+
+What is the main idea?
+
+Every eigenvector for a nonzero eigenvalue already lies in the range. So all of those eigenspaces sit inside one larger subspace, namely the range. Once that is clear, the dimension inequality is almost automatic.
+
+Concrete example.
+
+Take a diagonal operator that kills one coordinate, scales two coordinates by two, and scales one coordinate by five. The eigenspace for two is two-dimensional. The eigenspace for five is one-dimensional. Together they have dimension three. The range is exactly the span of those three surviving coordinates, so it also has dimension three.
+
+Breaking the problem down.
+
+Distinct eigenspaces form a direct sum. That means their dimensions add.
+
+For each nonzero eigenvalue, take a vector in its eigenspace. Since applying the operator just multiplies that vector by a nonzero scalar, you can solve for the vector as a scalar multiple of an image. So the vector lies in the range.
+
+Thus every one of the nonzero eigenspaces is contained in the range. Their direct sum is therefore also contained in the range.
+
+Finding the right approach.
+
+Do not start with a raw dimension estimate. First build the subspace obtained by adding all nonzero eigenspaces together. Then compare that subspace with the range.
+
+Game plan.
+
+Form the direct sum of the nonzero eigenspaces. Show it sits inside the range. Then compare dimensions.
+
+Solution.
+
+Let the subspace be the sum of all eigenspaces for distinct nonzero eigenvalues. Because the eigenvalues are distinct, that sum is direct. So the dimension of this subspace is exactly the sum of the dimensions of those eigenspaces.
+
+Now take any vector from one of those eigenspaces. The operator sends it to a nonzero scalar multiple of itself. Since that scalar is nonzero, the vector equals a scalar multiple of its own image. Therefore it belongs to the range.
+
+So every eigenspace for a nonzero eigenvalue is contained in the range. Hence their direct sum is contained in the range.
+
+A subspace cannot have larger dimension than the space containing it. Therefore the sum of those eigenspace dimensions is at most the dimension of the range.
+
+The lesson is that nonzero eigenvectors are never lost by the operator. They always show up inside the image.

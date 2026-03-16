@@ -1,0 +1,45 @@
+Problem statement.
+
+This is the same statement as the previous exercise: for a diagonalizable operator, the whole space is the direct sum of the null space and the range. This time the point is to see it in a more concrete, matrix-based way.
+
+What is this asking?
+
+It is asking us to stop thinking abstractly for a moment and instead choose the basis that makes the operator diagonal. Once we do that, the null space and range should be readable directly from the diagonal entries.
+
+Concrete example.
+
+Suppose the diagonal entries are four, negative two, zero, zero, and seven. Then the coordinates sitting under the zero entries are exactly the ones that get killed. So they form the null space. The coordinates sitting under the nonzero entries are exactly the ones that can appear in an output. So they form the range. The two groups use disjoint basis vectors and together cover the whole space.
+
+Breaking the problem down.
+
+Diagonalizable means there is a basis in which the operator is diagonal. After reordering the basis if needed, we can put all the nonzero diagonal entries first and all the zero ones last.
+
+In that basis, applying the operator scales the first block by nonzero numbers and kills the second block completely.
+
+So a vector is in the null space exactly when all coefficients in the first block are zero. That means the null space is the span of the basis vectors corresponding to zero diagonal entries.
+
+A vector is in the range exactly when it can appear as an output. The first block can produce anything because the diagonal scalars there are nonzero. The second block can produce nothing because those diagonal entries are zero. So the range is the span of the basis vectors corresponding to the nonzero diagonal entries.
+
+Finding the right approach.
+
+The right move is to use coordinates aggressively. Once the matrix is diagonal, this is really a bookkeeping problem.
+
+Game plan.
+
+Choose a basis that diagonalizes the operator. Reorder the basis so the nonzero diagonal entries come first. Compute the null space and range in coordinates. Then observe that those two coordinate subspaces are complementary.
+
+Solution.
+
+Write the operator in a basis where it is diagonal. Put the nonzero diagonal entries first, followed by the zero entries.
+
+Take a general vector and apply the operator. In the output, only the coordinates attached to nonzero diagonal entries survive. The coordinates attached to zero diagonal entries disappear.
+
+From that formula, the null space is exactly the span of the basis vectors whose diagonal entries are zero. Indeed, those are precisely the directions that are killed.
+
+Also from that formula, the range is exactly the span of the basis vectors whose diagonal entries are nonzero. Indeed, those are precisely the directions that can appear in an image.
+
+Those two spans use different basis vectors, so their intersection is zero. Together they use all basis vectors, so their sum is the whole space.
+
+Therefore the space is the direct sum of the null space and the range.
+
+The lesson here is that for a diagonalizable operator, the theorem is almost visible by eye once the right basis is chosen.

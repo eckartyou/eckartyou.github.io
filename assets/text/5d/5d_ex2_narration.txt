@@ -1,0 +1,51 @@
+Problem statement.
+
+We want to prove that if an operator on a finite-dimensional space is diagonalizable, then the whole space splits as a direct sum of two very natural subspaces: the null space and the range.
+
+What is this asking in plain language?
+
+It is asking whether every vector can be broken into two independent pieces. One piece is killed by the operator. The other piece actually comes from applying the operator to something. A direct sum means not only that every vector can be written that way, but also that the decomposition is unique.
+
+Concrete example.
+
+Imagine a diagonal operator with two zero entries and two nonzero entries on the diagonal. The coordinates sitting in the zero positions get killed. So they belong to the null space. The coordinates sitting in the nonzero positions survive and can be reached by applying the operator. So they make up the range. In that situation the whole space visibly splits into the zero-eigenvalue coordinates and the nonzero-eigenvalue coordinates.
+
+Breaking the problem down.
+
+Diagonalizable means the space has a basis of eigenvectors. So the operator breaks the space into eigenspaces.
+
+The eigenspace for eigenvalue zero is exactly the null space. That part is immediate. A vector is in the zero eigenspace precisely when the operator sends it to zero.
+
+What about the range? If a vector is an eigenvector for a nonzero eigenvalue, then it is already in the range, because you can solve for that vector by dividing its image by the eigenvalue. So every nonzero eigenspace sits inside the range.
+
+Going the other way, if you write an arbitrary vector in the eigenbasis and then apply the operator, the zero-eigenvalue part disappears and only the nonzero-eigenvalue parts remain. So everything in the range must come from the sum of the nonzero eigenspaces.
+
+Finding the right approach.
+
+The clean move is to use the eigenspace decomposition immediately. Trying to manipulate arbitrary vectors from scratch would miss the main advantage of diagonalizability. Once the space is split into eigenspaces, the null space and range become visible almost automatically.
+
+Game plan.
+
+First, write the space as the direct sum of the eigenspace for zero together with the eigenspaces for all nonzero eigenvalues.
+
+Second, identify the zero eigenspace with the null space.
+
+Third, identify the sum of all nonzero eigenspaces with the range.
+
+Then combine those identifications to get the desired direct sum.
+
+Solution.
+
+Because the operator is diagonalizable, the space is the direct sum of its eigenspaces. Separate the zero eigenvalue from the others. So the whole space is the zero eigenspace plus all the nonzero eigenspaces, and that sum is direct.
+
+The zero eigenspace is exactly the null space. That takes care of one half.
+
+Now show that the sum of the nonzero eigenspaces equals the range. One inclusion is easy. Take a vector from a nonzero eigenspace. Since applying the operator just multiplies it by a nonzero scalar, that vector is a scalar multiple of something in the image. So it lies in the range.
+
+For the reverse inclusion, take a vector in the range. It is the image of some vector. Write that original vector as a sum of eigenvector pieces. After applying the operator, the zero-eigenvalue piece vanishes, and each nonzero-eigenvalue piece stays inside its own eigenspace. So the image lies in the sum of the nonzero eigenspaces.
+
+Therefore the range is exactly the sum of the nonzero eigenspaces.
+
+Putting the two pieces together, the whole space is the null space direct sum the range.
+
+The conceptual lesson is that diagonalizable operators split space into simple directions, and the null space and range are just two large bundles of those directions: the zero bundle and the nonzero bundle.

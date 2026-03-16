@@ -1,0 +1,49 @@
+Problem statement.
+
+We are given a diagonal matrix whose diagonal entries are all distinct, and we must show that a second matrix commutes with it exactly when the second matrix is also diagonal.
+
+What is the intuition?
+
+A diagonal matrix with distinct entries scales each coordinate direction differently. So those coordinate axes become distinguishable. Any matrix that mixes one coordinate direction into another will conflict with those different scaling factors, and the two multiplication orders will no longer agree.
+
+Concrete example.
+
+In two dimensions, take diagonal entries one and three. If another matrix has a nonzero entry above or below the diagonal, then left multiplication scales that entry by one row factor, while right multiplication scales it by a different column factor. Because the diagonal scalars are different, those two numbers do not match unless that off-diagonal entry is zero.
+
+Breaking the problem down.
+
+Write the first matrix using distinct diagonal scalars and write the second matrix entry by entry.
+
+When you multiply on the left by the diagonal matrix, each row of the second matrix gets scaled by the corresponding diagonal entry.
+
+When you multiply on the right, each column gets scaled by the corresponding diagonal entry.
+
+So the entry in row j and column k of the two products must satisfy one diagonal scalar times that entry equals the same entry times the other diagonal scalar.
+
+If j and k are different, the two scalars are different. Their difference is nonzero, so the entry itself must be zero.
+
+That kills every off-diagonal entry.
+
+Finding the right approach.
+
+This is an entrywise computation. The simple form of the diagonal matrix is the whole reason the proof is short.
+
+Game plan.
+
+Compare the j k entry of both products. Use distinctness of the diagonal entries to force all off-diagonal entries of the second matrix to vanish. Then note that two diagonal matrices always commute.
+
+Solution.
+
+Assume the two matrices commute. Compare an arbitrary entry of the products in both orders. The diagonal matrix contributes the row scalar in one order and the column scalar in the other order.
+
+Therefore each entry of the second matrix must satisfy the difference of those two diagonal scalars times that entry equals zero.
+
+On the diagonal, this gives no information because the difference is zero.
+
+Off the diagonal, the difference is nonzero because the diagonal entries of the first matrix are distinct. So every off-diagonal entry of the second matrix must be zero.
+
+Hence the second matrix is diagonal.
+
+Conversely, if the second matrix is diagonal, then both matrices are diagonal and diagonal matrices commute.
+
+The key message is that distinct diagonal entries make the coordinate directions rigid. A commuting matrix has no freedom to mix them.

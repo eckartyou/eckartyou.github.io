@@ -1,0 +1,59 @@
+Problem statement.
+
+We must show that three statements about the null space and range of an operator are equivalent: the whole space is their direct sum, the whole space is their sum, and their intersection is zero.
+
+What is the subtle point?
+
+For general subspaces, saying the sum is the whole space and saying the intersection is zero are different facts. Usually you need both to conclude a direct sum.
+
+The reason this problem is special is that for the null space and range of one operator, rank-nullity gives an extra dimension equation. Their dimensions already add up to the dimension of the whole space. That turns either one of the two missing facts into the other.
+
+Concrete example.
+
+Think of the map that keeps the first two coordinates of a vector in three-space and kills the third. The null space is the vertical axis. The range is the horizontal plane. Their sum is the whole space. Their intersection is zero. So the direct-sum statement holds. This is exactly the model the theorem abstracts.
+
+Breaking the problem down.
+
+Let one subspace be the null space and the other be the range.
+
+Rank-nullity says the dimensions of these two subspaces add up to the dimension of the whole space.
+
+The general dimension formula for sums says the dimension of the sum equals the sum of the dimensions minus the dimension of the intersection.
+
+Combine those two formulas and you get one master identity: the dimension of the sum equals the dimension of the whole space minus the dimension of the intersection.
+
+That single equation is the whole proof.
+
+Finding the right approach.
+
+Do not prove the implications separately by hand. That would be messy and would miss the real structure. The right approach is one clean dimension computation.
+
+Game plan.
+
+Use rank-nullity and the dimension formula. Then read off:
+
+If the intersection is zero, the sum has full dimension, so the sum is the whole space.
+
+If the sum is the whole space, the sum has full dimension, so the intersection must have dimension zero.
+
+Then remember that direct sum just means those two properties together.
+
+Solution.
+
+Call the null space one subspace and the range the other.
+
+Rank-nullity says their dimensions add up exactly to the dimension of the whole space.
+
+The dimension formula for subspace sums says the dimension of their sum equals the sum of their dimensions minus the dimension of their intersection.
+
+Substitute the first fact into the second. Then the dimension of the sum becomes the dimension of the whole space minus the dimension of the intersection.
+
+Now suppose the intersection is zero. Then its dimension is zero, so the sum has the same dimension as the whole space. Since the sum is a subspace of the whole space with full dimension, it must be the whole space.
+
+Conversely, suppose the sum is the whole space. Then the dimension of the sum equals the dimension of the whole space. The master identity then forces the intersection to have dimension zero, so the intersection is zero.
+
+Therefore the sum equals the whole space if and only if the intersection is zero.
+
+And the direct-sum statement is simply the statement that both happen at once.
+
+The main insight is that rank-nullity quietly supplies the missing half of the direct-sum condition.

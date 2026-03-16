@@ -1,0 +1,51 @@
+Problem statement.
+
+A diagonalizable operator over the complex numbers commutes with another operator. We must find one basis in which the first operator is diagonal and the second is upper triangular.
+
+What is this really asking?
+
+It is asking for a simultaneous nice form, but not the same kind of nice form for both operators. The first should be completely diagonal. The second only needs to be upper triangular.
+
+Why should this be possible?
+
+Because the diagonalizable operator splits the space into eigenspaces. Commuting with it forces the other operator to preserve each eigenspace. Inside each eigenspace, the first operator is just scalar multiplication, so we are free to choose whatever basis is convenient for the second operator. Over the complex numbers, that means we can upper-triangularize the second operator on each piece.
+
+Concrete example.
+
+If the first operator has one two-dimensional eigenspace and one one-dimensional eigenspace, and the second operator preserves both, then we can triangularize the restriction of the second operator on the two-dimensional piece and keep the obvious basis on the one-dimensional piece. Putting those bases together gives the desired simultaneous form.
+
+Breaking the problem down.
+
+Diagonalizable means the space is the direct sum of the eigenspaces of the first operator.
+
+Commuting means the second operator sends each eigenspace back into itself, because applying the first operator before or after the second gives the same eigenvalue effect.
+
+On each eigenspace separately, we now have an operator over a finite-dimensional complex space. Every such operator has an upper-triangular matrix in some basis.
+
+Combine those bases from the separate eigenspaces, and the first operator stays diagonal while the second becomes block diagonal with upper-triangular blocks. A block diagonal matrix with upper-triangular blocks is itself upper triangular.
+
+Finding the right approach.
+
+The mistake would be trying to choose one global basis all at once. The right move is block by block.
+
+Game plan.
+
+Decompose the space into eigenspaces of the first operator. Prove those eigenspaces are invariant under the second operator. Triangularize the restriction of the second operator on each eigenspace. Concatenate the bases.
+
+Solution.
+
+Write the space as the direct sum of the eigenspaces of the diagonalizable operator.
+
+Take one such eigenspace and one vector in it. Because the two operators commute, applying the first operator after the second gives the same result as applying the second after the first. Since the first operator acts by a scalar on that eigenspace, the image under the second operator remains in the same eigenspace.
+
+So every eigenspace is invariant under the second operator.
+
+Now restrict the second operator to each eigenspace. Since the field is complex, each restriction can be upper-triangularized in some basis of that eigenspace.
+
+Concatenate all of those chosen bases. Because the decomposition is direct, the concatenated list is a basis of the whole space.
+
+In that basis, every basis vector lies in an eigenspace of the first operator, so the first operator is diagonal.
+
+Also, the second operator never moves vectors between different eigenspaces, and inside each eigenspace it is upper triangular by construction. So its full matrix is block diagonal with upper-triangular blocks, hence upper triangular.
+
+The big idea is that commuting turns eigenspaces into invariant blocks, and invariant blocks are exactly what make simultaneous structure possible.

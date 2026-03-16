@@ -1,0 +1,43 @@
+Problem statement.
+
+We need to prove that two operators commute if and only if their dual operators commute.
+
+What is the subtle point?
+
+Duals reverse the order of composition. So at first this looks dangerous. But commutativity is exactly the situation in which reversing the order does not change anything.
+
+Concrete example.
+
+If two operators fail to commute as matrices, their transposes also fail to commute. So the phenomenon seen in concrete matrices matches the statement of the theorem.
+
+Breaking the problem down.
+
+The important identity is that the dual of a product reverses order.
+
+So the dual of the first product equals the second pair of duals in reverse order, and the dual of the second product equals the first pair of duals in reverse order.
+
+Therefore if the original operators commute, then their duals commute immediately.
+
+For the converse, if the duals commute, then the duals of the two original products are equal. To conclude the original products are equal, we need to know that the dual map is injective. In other words, different operators cannot have the same dual.
+
+Why is that true? Because a nonzero operator sends some vector to a nonzero vector, and there is always a linear functional that detects that nonzero vector. So a nonzero operator has a nonzero dual.
+
+Finding the right approach.
+
+This is an if and only if proof driven almost entirely by the order-reversal identity for duals.
+
+Game plan.
+
+Forward direction: take duals of the commuting equation.
+
+Reverse direction: start from commuting duals, rewrite them as duals of products, and use injectivity of the dual operation.
+
+Solution.
+
+Suppose first that the original operators commute. Then the two possible products are equal. Taking duals preserves equality and reverses order. So the duals of those two products are equal, which is exactly the statement that the dual operators commute.
+
+Now suppose the dual operators commute. Use the order-reversal rule to rewrite that as equality of the duals of the two original products.
+
+Since the dual operation is injective, equality of duals implies equality of the original operators. Therefore the two original products are equal, so the original operators commute.
+
+The central takeaway is that dualization reverses order, but commutativity is precisely the property that survives that reversal unchanged.
